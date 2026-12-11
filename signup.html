@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up - FixMyUnit</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand fmu-navbar navbar-dark">
+    <div class="container"><a class="navbar-brand fw-bold" href="index.html">Fix<span>My</span>Unit</a></div>
+  </nav>
+
+  <main class="container">
+    <div class="card shadow-sm auth-card">
+      <div class="card-body p-4">
+        <h1 class="h3 mb-3">Create your account</h1>
+        <form id="signupForm" novalidate>
+          <div class="alert alert-danger d-none form-error" role="alert"></div>
+          <div class="mb-3">
+            <label class="form-label" for="fullName">Full name</label>
+            <input class="form-control" id="fullName" name="fullName" type="text" autocomplete="name" required>
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="email">Email</label>
+            <input class="form-control" id="email" name="email" type="email" autocomplete="username" required>
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="password">Password</label>
+            <input class="form-control" id="password" name="password" type="password" autocomplete="new-password" required>
+            <div class="form-text" id="passwordHint">At least 12 characters with a letter and a number.</div>
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="confirm">Confirm password</label>
+            <input class="form-control" id="confirm" name="confirm" type="password" autocomplete="new-password" required>
+            <div class="invalid-feedback"></div>
+          </div>
+          <button class="btn btn-fmu w-100" type="submit">Sign up</button>
+        </form>
+        <p class="mt-3 mb-0 text-center">Already registered? <a href="login.html">Log in</a></p>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/signup.js"></script>
+</body>
+</html>
