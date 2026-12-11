@@ -26,6 +26,15 @@ async function loadRequests() {
   }
 }
 
+function readBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(',')[1]);
+    reader.onerror = () => reject(new Error('The photo could not be read.'));
+    reader.readAsDataURL(file);
+  });
+}
+
 function requestCard(r) {
   const canChange = r.status === 'open';
   return `
@@ -39,6 +48,7 @@ function requestCard(r) {
           <div class="d-flex gap-1">${priorityBadge(r.priority)} ${statusBadge(r.status)}</div>
         </div>
         <p class="description-text my-2">${esc(r.description)}</p>
+        ${r.hasPhoto ? `<img class="request-photo mb-2" src="${API_ORIGIN}/api/requests/${r.id}/photo" alt="Photo of the problem in request ${r.id}">` : ''}
         <div class="small text-body-secondary">
           Reported ${formatDate(r.createdAt)}
           ${r.technician ? ` &middot; Technician: ${esc(r.technician.fullName)}` : ''}
@@ -86,14 +96,22 @@ requestForm.addEventListener('submit', async (event) => {
     requestForm.description.parentElement.querySelector('.invalid-feedback').textContent = 'Please describe the problem in at least 10 characters.';
     return;
   }
+  const file = requestForm.photo.files[0];
+  if (file && (file.size > 2 * 1024 * 1024 || !['image/png', 'image/jpeg'].includes(file.type))) {
+    requestForm.photo.classList.add('is-invalid');
+    requestForm.photo.parentElement.querySelector('.invalid-feedback').textContent = 'Choose a PNG or JPEG photo up to 2 MB.';
+    return;
+  }
   await withBusy(requestForm.querySelector('button[type=submit]'), async () => {
     try {
-      await api('POST', '/requests', {
+      const created = await api('POST', '/requests', {
         category: requestForm.category.value,
         priority: requestForm.priority.value,
         description: requestForm.description.value.trim(),
       });
+      if (file) await api('PUT', `/requests/${created.id}/photo`, { data: await readBase64(file) });
       requestForm.description.value = '';
+      requestForm.photo.value = '';
       showToast('Request sent to the building manager.');
       page = 1;
       loadRequests();

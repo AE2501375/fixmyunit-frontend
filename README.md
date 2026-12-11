@@ -5,6 +5,7 @@ them to completion; the building manager (admin) manages units, residents, techn
 It is plain HTML, CSS and JavaScript (no build step) on top of the Bootstrap 5.3 stylesheet,
 and talks to the JSON API in the `fixmyunit-backend` repository. Status changes arrive live
 over a WebSocket, so a resident sees a notification the moment the manager updates a request.
+A resident can also attach one PNG or JPEG photo (up to 2 MB) to a request.
 
 ## Pages
 

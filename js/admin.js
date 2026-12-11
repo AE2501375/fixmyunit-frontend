@@ -68,6 +68,7 @@ async function openRequest(id) {
       <div class="d-flex gap-2 mb-2 flex-wrap">${priorityBadge(r.priority)} ${statusBadge(r.status)}
         <span class="text-body-secondary small">${esc(CATEGORY_LABEL[r.category])} &middot; ${esc(r.resident.fullName)} &middot; ${formatDate(r.createdAt)}</span></div>
       <p class="description-text">${esc(r.description)}</p>
+      ${r.hasPhoto ? `<img class="request-photo mb-3" src="${API_ORIGIN}/api/requests/${r.id}/photo" alt="Photo of the problem in request ${r.id}">` : ''}
       <hr>
       ${open ? `
         <form id="statusForm" class="mb-3" novalidate>
