@@ -1,5 +1,3 @@
-// One place that talks to the backend. Every call sends the login cookie
-// (credentials: 'include') and exchanges JSON.
 class ApiError extends Error {
   constructor(status, error) {
     super(error?.message || 'Something went wrong. Please try again.');
@@ -27,7 +25,6 @@ async function api(method, path, body) {
   return data;
 }
 
-// Turns an object into ?a=1&b=2, leaving out empty values.
 function queryString(params) {
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {

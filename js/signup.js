@@ -10,14 +10,12 @@ function fieldError(input, message) {
   input.parentElement.querySelector('.invalid-feedback').textContent = message;
 }
 
-// Same rules as the server (the server is the one that really enforces them).
 function passwordProblem(password) {
   if (password.length < 12) return 'Use at least 12 characters.';
   if (!/[A-Za-z]/.test(password) || !/\d/.test(password)) return 'Include at least one letter and one number.';
   return null;
 }
 
-// Live hint while typing.
 form.password.addEventListener('input', () => {
   const hint = document.getElementById('passwordHint');
   const problem = passwordProblem(form.password.value);
@@ -44,7 +42,7 @@ form.addEventListener('submit', async (event) => {
   await withBusy(form.querySelector('button[type=submit]'), async () => {
     try {
       await api('POST', '/auth/signup', { fullName, email, password });
-      // Sign-up does not log you in, so log in right away with the same details.
+
       const user = await api('POST', '/auth/login', { email, password });
       window.location.replace(user.role === 'admin' ? 'admin.html' : 'resident.html');
     } catch (err) {

@@ -1,5 +1,3 @@
-// Helpers shared by every page: labels, badges, navbar, toasts, form errors,
-// theme preference cookie and the WebSocket connection.
 const STATUS_LABEL = { open: 'Open', in_progress: 'In progress', done: 'Done', cancelled: 'Cancelled' };
 const STATUS_CLASS = { open: 'text-bg-primary', in_progress: 'text-bg-warning', done: 'text-bg-success', cancelled: 'text-bg-secondary' };
 const CATEGORY_LABEL = { plumbing: 'Plumbing', electricity: 'Electricity', appliances: 'Appliances', heating_cooling: 'Heating & cooling', other: 'Other' };
@@ -16,7 +14,6 @@ function optionsHtml(labels, selected) {
     .join('');
 }
 
-// ---------- toast messages ----------
 function showToast(message, type = 'success') {
   let box = document.getElementById('toastBox');
   if (!box) {
@@ -36,14 +33,12 @@ function showToast(message, type = 'success') {
   instance.show();
 }
 
-// ---------- form errors from the server ----------
 function clearFormErrors(form) {
   form.querySelectorAll('.is-invalid').forEach((el) => el.classList.remove('is-invalid'));
   const box = form.querySelector('.form-error');
   if (box) { box.textContent = ''; box.classList.add('d-none'); }
 }
 
-// Puts each server validation message under its input; other errors go in the alert box.
 function showFormErrors(form, err) {
   const box = form.querySelector('.form-error');
   let shown = 0;
@@ -61,24 +56,22 @@ function showFormErrors(form, err) {
   }
 }
 
-// Disables a button while a request is running so it cannot be clicked twice.
 async function withBusy(button, work) {
   button.disabled = true;
   try { return await work(); } finally { button.disabled = false; }
 }
 
-// ---------- theme (kept in the HttpOnly preferences cookie on the server) ----------
 let preferences = { theme: 'light', statusFilter: 'all', lastVisitAt: null };
 
 async function loadPreferences() {
-  try { preferences = await api('GET', '/preferences'); } catch { /* defaults are fine */ }
+  try { preferences = await api('GET', '/preferences'); } catch {  }
   document.documentElement.setAttribute('data-bs-theme', preferences.theme);
   return preferences;
 }
 
 async function savePreference(change) {
   Object.assign(preferences, change);
-  try { await api('PUT', '/preferences', change); } catch { /* not critical */ }
+  try { await api('PUT', '/preferences', change); } catch {  }
 }
 
 async function toggleTheme() {
@@ -87,8 +80,6 @@ async function toggleTheme() {
   await savePreference({ theme });
 }
 
-// ---------- login state and navbar ----------
-// Returns the logged-in user, or sends the visitor to the login page.
 async function requireLogin(role) {
   try {
     const user = await api('GET', '/users/me');
@@ -136,8 +127,6 @@ function renderFooter() {
   footer.innerHTML = `<div class="container py-3 text-body-secondary border-top">FixMyUnit - KH5041CMD coursework. ${esc(last)}</div>`;
 }
 
-// ---------- WebSocket (real-time notifications) ----------
-// Reconnects after a short pause unless the page is closing or the login ended.
 function connectNotifications(onMessage) {
   let closing = false;
   window.addEventListener('beforeunload', () => { closing = true; });
@@ -145,14 +134,13 @@ function connectNotifications(onMessage) {
   function open() {
     const socket = new WebSocket(WS_URL);
     socket.onmessage = (event) => {
-      try { onMessage(JSON.parse(event.data)); } catch { /* ignore bad data */ }
+      try { onMessage(JSON.parse(event.data)); } catch {  }
     };
     socket.onclose = () => { if (!closing) setTimeout(open, 5000); };
   }
   open();
 }
 
-// Pagination buttons. Calls goTo(page) when one is pressed.
 function renderPagination(container, pagination, goTo) {
   if (!pagination || pagination.totalPages <= 1) { container.innerHTML = ''; return; }
   container.innerHTML = `

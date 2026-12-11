@@ -6,9 +6,8 @@ const statusFilter = document.getElementById('statusFilter');
 let user;
 let page = 1;
 let editingId = null;
-const loadedRequests = new Map(); // id -> request, so the edit form can be filled
+const loadedRequests = new Map();
 
-// ---------- requests ----------
 async function loadRequests() {
   const list = document.getElementById('requestList');
   try {
@@ -125,11 +124,10 @@ editForm.addEventListener('submit', async (event) => {
 
 statusFilter.addEventListener('change', () => {
   page = 1;
-  savePreference({ statusFilter: statusFilter.value }); // remembered in the preferences cookie
+  savePreference({ statusFilter: statusFilter.value });
   loadRequests();
 });
 
-// ---------- notifications ----------
 async function loadNotifications() {
   try {
     const data = await api('GET', '/notifications?pageSize=30');
@@ -172,7 +170,6 @@ document.getElementById('readAllBtn').addEventListener('click', async () => {
   }
 });
 
-// ---------- shared ----------
 function handleError(err) {
   if (err.status === 401) window.location.replace('login.html?expired=1');
   else showToast(err.message, 'danger');
@@ -202,7 +199,6 @@ function handleError(err) {
   loadRequests();
   loadNotifications();
 
-  // A status change pushed by the server: show it and refresh both lists.
   connectNotifications((message) => {
     if (message.event !== 'notification:new') return;
     showToast(message.data.message, 'info');

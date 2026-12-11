@@ -1,5 +1,4 @@
-// Building manager dashboard: requests, units, residents, technicians, security log.
-const NEXT_STATUS = { open: 'in_progress', in_progress: 'done' }; // same workflow the server enforces
+const NEXT_STATUS = { open: 'in_progress', in_progress: 'done' };
 const EVENT_LABEL = {
   signup: 'Sign up', login_success: 'Login OK', login_failure: 'Login failed', login_locked: 'Account locked',
   logout: 'Logout', session_expired: 'Session expired', access_denied: 'Access denied', rate_limited: 'Rate limited',
@@ -18,7 +17,6 @@ function handleError(err) {
   else showToast(err.message, 'danger');
 }
 
-// Runs an action, shows a message and refreshes the list.
 async function act(work, message, refresh) {
   try {
     await work();
@@ -29,7 +27,6 @@ async function act(work, message, refresh) {
   }
 }
 
-// ======================= requests =======================
 async function loadRequests() {
   try {
     const data = await api('GET', `/requests${queryString({
@@ -132,7 +129,6 @@ async function openRequest(id) {
   }
 }
 
-// ======================= units =======================
 async function loadUnits() {
   try {
     units = (await api('GET', '/units')).items;
@@ -194,7 +190,6 @@ unitForm.addEventListener('submit', async (event) => {
   });
 });
 
-// ======================= residents =======================
 function fillUnitFilter() {
   const select = $('residentUnitFilter');
   const current = select.value;
@@ -238,7 +233,7 @@ async function loadResidents() {
 let searchTimer;
 $('residentSearch').addEventListener('input', () => {
   clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => { pages.residents = 1; loadResidents(); }, 300); // wait until typing pauses
+  searchTimer = setTimeout(() => { pages.residents = 1; loadResidents(); }, 300);
 });
 $('residentUnitFilter').addEventListener('change', () => { pages.residents = 1; loadResidents(); });
 
@@ -284,7 +279,6 @@ residentForm.addEventListener('submit', async (event) => {
   });
 });
 
-// ======================= technicians =======================
 async function loadTechnicians() {
   try {
     technicians = (await api('GET', '/technicians')).items;
@@ -349,7 +343,6 @@ techForm.addEventListener('submit', async (event) => {
   });
 });
 
-// ======================= security log =======================
 async function loadSecurity() {
   try {
     const data = await api('GET', `/admin/auth-events${queryString({ eventType: $('eventFilter').value, page: pages.security, pageSize: 20 })}`);
@@ -365,10 +358,8 @@ async function loadSecurity() {
 }
 $('eventFilter').addEventListener('change', () => { pages.security = 1; loadSecurity(); });
 
-// ======================= start =======================
 const loaders = { requests: loadRequests, units: loadUnits, residents: loadResidents, technicians: loadTechnicians, security: loadSecurity };
 
-// Refresh a tab's data every time it is opened.
 $('adminTabs').addEventListener('shown.bs.tab', (event) => loaders[event.target.dataset.load]());
 
 (async () => {
@@ -384,7 +375,6 @@ $('adminTabs').addEventListener('shown.bs.tab', (event) => loaders[event.target.
   $('eventFilter').innerHTML += optionList(EVENT_LABEL);
   $('techSpecialty').innerHTML = optionsHtml(CATEGORY_LABEL, 'other');
 
-  // Units and technicians are needed by several tabs, so load them first.
   await Promise.all([loadUnits(), loadTechnicians()]);
   loadRequests();
 })();
