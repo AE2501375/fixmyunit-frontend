@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FixMyUnit - Building maintenance made simple</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand fmu-navbar navbar-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Fix<span>My</span>Unit</a>
+      <div class="d-flex gap-2" id="navActions">
+        <a class="btn btn-sm btn-outline-light" href="login.html">Log in</a>
+        <a class="btn btn-sm btn-fmu" href="signup.html">Sign up</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1 class="display-4 fw-bold">Report it. Track it. <span>Fixed.</span></h1>
+        <p class="lead col-lg-7 mt-3">FixMyUnit connects residents and the building manager. Report a repair in seconds, see its progress, and get notified the moment its status changes.</p>
+        <div class="mt-4 d-flex gap-2" id="heroActions">
+          <a class="btn btn-fmu btn-lg" href="signup.html">Create an account</a>
+          <a class="btn btn-outline-light btn-lg" href="login.html">Log in</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container py-5">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h2 class="h5">For residents</h2>
+          <p class="text-body-secondary">Describe the problem, choose a category and priority, and follow it from Open to Done. Edit or cancel while it is still open.</p>
+        </div>
+        <div class="col-md-4">
+          <h2 class="h5">For the building manager</h2>
+          <p class="text-body-secondary">See every request in one list, filter by status or category, assign a technician and update the status with a note.</p>
+        </div>
+        <div class="col-md-4">
+          <h2 class="h5">Live updates</h2>
+          <p class="text-body-secondary">Status changes appear instantly through a WebSocket connection. Missed one while offline? It is waiting when you log in.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

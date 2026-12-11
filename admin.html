@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building manager - FixMyUnit</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="container py-4">
+    <h1 class="h3 mb-3">Building manager</h1>
+
+    <ul class="nav nav-pills mb-3 flex-wrap" id="adminTabs">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tabRequests" data-load="requests" type="button">Requests</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabUnits" data-load="units" type="button">Units</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabResidents" data-load="residents" type="button">Residents</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabTechnicians" data-load="technicians" type="button">Technicians</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabSecurity" data-load="security" type="button">Security log</button></li>
+    </ul>
+
+    <div class="tab-content">
+      <div class="tab-pane fade show active" id="tabRequests">
+        <div class="row g-2 mb-3">
+          <div class="col-sm-4"><select class="form-select" id="fStatus" aria-label="Filter by status"><option value="">All statuses</option></select></div>
+          <div class="col-sm-4"><select class="form-select" id="fCategory" aria-label="Filter by category"><option value="">All categories</option></select></div>
+          <div class="col-sm-4"><select class="form-select" id="fPriority" aria-label="Filter by priority"><option value="">All priorities</option></select></div>
+        </div>
+        <div class="table-responsive"><table class="table table-hover align-middle" id="requestTable"></table></div>
+        <div id="requestPages"></div>
+      </div>
+
+      <div class="tab-pane fade" id="tabUnits">
+        <div class="d-flex justify-content-end mb-3"><button class="btn btn-fmu" id="addUnitBtn" type="button">Add unit</button></div>
+        <div class="table-responsive"><table class="table align-middle" id="unitTable"></table></div>
+      </div>
+
+      <div class="tab-pane fade" id="tabResidents">
+        <div class="row g-2 mb-3">
+          <div class="col-sm-8"><input class="form-control" id="residentSearch" type="search" placeholder="Search by name or email" aria-label="Search residents"></div>
+          <div class="col-sm-4"><select class="form-select" id="residentUnitFilter" aria-label="Filter residents"><option value="">All residents</option><option value="none">Without a unit</option></select></div>
+        </div>
+        <div class="table-responsive"><table class="table align-middle" id="residentTable"></table></div>
+        <div id="residentPages"></div>
+      </div>
+
+      <div class="tab-pane fade" id="tabTechnicians">
+        <div class="d-flex justify-content-end mb-3"><button class="btn btn-fmu" id="addTechBtn" type="button">Add technician</button></div>
+        <div class="table-responsive"><table class="table align-middle" id="techTable"></table></div>
+      </div>
+
+      <div class="tab-pane fade" id="tabSecurity">
+        <div class="row g-2 mb-3">
+          <div class="col-sm-4"><select class="form-select" id="eventFilter" aria-label="Filter by event"><option value="">All events</option></select></div>
+        </div>
+        <div class="table-responsive"><table class="table table-sm align-middle" id="eventTable"></table></div>
+        <div id="eventPages"></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal fade" id="requestModal" tabindex="-1" aria-labelledby="requestModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="requestModalTitle">Request</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="requestModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="unitModal" tabindex="-1" aria-labelledby="unitModalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content" id="unitForm" novalidate>
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="unitModalTitle">Unit</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="alert alert-danger d-none form-error" role="alert"></div>
+          <div class="mb-3">
+            <label class="form-label" for="unitNumber">Unit number</label>
+            <input class="form-control" id="unitNumber" name="unitNumber" type="text" maxlength="20" required>
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="unitFloor">Floor (optional)</label>
+            <input class="form-control" id="unitFloor" name="floor" type="number" min="-5" max="200">
+            <div class="invalid-feedback"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="submit" class="btn btn-fmu">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal fade" id="residentModal" tabindex="-1" aria-labelledby="residentModalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content" id="residentForm" novalidate>
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="residentModalTitle">Edit resident</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="alert alert-danger d-none form-error" role="alert"></div>
+          <div class="mb-3">
+            <label class="form-label" for="residentName">Full name</label>
+            <input class="form-control" id="residentName" name="fullName" type="text" required>
+            <div class="invalid-feedback"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="submit" class="btn btn-fmu">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal fade" id="techModal" tabindex="-1" aria-labelledby="techModalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content" id="techForm" novalidate>
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="techModalTitle">Technician</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="alert alert-danger d-none form-error" role="alert"></div>
+          <div class="mb-3">
+            <label class="form-label" for="techName">Full name</label>
+            <input class="form-control" id="techName" name="fullName" type="text" required>
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="techPhone">Phone</label>
+            <input class="form-control" id="techPhone" name="phone" type="tel" placeholder="+20 100 123 4567">
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="techSpecialty">Specialty</label>
+            <select class="form-select" id="techSpecialty" name="specialty"></select>
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="form-check form-switch d-none" id="techActiveRow">
+            <input class="form-check-input" id="techActive" name="isActive" type="checkbox" role="switch">
+            <label class="form-check-label" for="techActive">Active (can be assigned to requests)</label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="submit" class="btn btn-fmu">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

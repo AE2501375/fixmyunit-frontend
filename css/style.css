@@ -1,0 +1,86 @@
+:root {
+  --fmu-navy: #16324f;
+  --fmu-orange: #f4a261;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.fmu-navbar {
+  background-color: var(--fmu-navy);
+}
+
+.fmu-navbar .navbar-brand span {
+  color: var(--fmu-orange);
+}
+
+.btn-fmu {
+  --bs-btn-bg: var(--fmu-orange);
+  --bs-btn-border-color: var(--fmu-orange);
+  --bs-btn-color: #16324f;
+  --bs-btn-hover-bg: #e8924a;
+  --bs-btn-hover-border-color: #e8924a;
+  --bs-btn-hover-color: #16324f;
+  --bs-btn-active-bg: #e8924a;
+  --bs-btn-active-border-color: #e8924a;
+  --bs-btn-active-color: #16324f;
+  font-weight: 600;
+}
+
+.hero {
+  background: linear-gradient(135deg, #16324f 0%, #24527d 100%);
+  color: #fff;
+  padding: 5rem 0;
+}
+
+.hero h1 span {
+  color: var(--fmu-orange);
+}
+
+.auth-card {
+  max-width: 440px;
+  margin: 3rem auto;
+}
+
+.request-card {
+  border-left: 4px solid var(--bs-border-color);
+}
+
+.request-card.status-open { border-left-color: var(--bs-primary); }
+.request-card.status-in_progress { border-left-color: var(--bs-warning); }
+.request-card.status-done { border-left-color: var(--bs-success); }
+.request-card.status-cancelled { border-left-color: var(--bs-secondary); }
+
+.description-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.notification-unread {
+  border-left: 4px solid var(--fmu-orange);
+  font-weight: 600;
+}
+
+.nav-pills .nav-link.active {
+  background-color: var(--fmu-navy);
+}
+
+[data-bs-theme="dark"] .nav-pills .nav-link.active {
+  background-color: var(--fmu-orange);
+  color: #16324f;
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+footer {
+  font-size: 0.85rem;
+}
